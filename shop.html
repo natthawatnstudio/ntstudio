@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ร้านค้า | NT-STUDIO</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="brand">
+      <div class="brand-icon">NT</div>
+      <span>NT-STUDIO</span>
+    </a>
+    <button class="nav-toggle" aria-label="เปิดเมนู">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html" >หน้าหลัก</a></li>
+      <li><a href="download.html" >ดาวน์โหลด</a></li>
+      <li><a href="shop.html" class="active">ร้านค้า</a></li>
+      <li><a href="topup.html" >เติมเงิน</a></li>
+      <li><a href="login.html" id="nav-login-link" class="btn-nav-login ">เข้าสู่ระบบ</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    
+<div class="wallet-bar">
+  <div>
+    <strong>💳 ยอดเครดิตคงเหลือของคุณ:</strong>
+    <span class="price" style="margin-left: 0.5rem;">฿<span data-balance>0.00</span></span>
+  </div>
+  <a href="topup.html" class="btn btn-primary btn-sm">+ เติมเงินเพิ่ม</a>
+</div>
+
+<div class="section-header">
+  <div>
+    <h2>🛒 ร้านค้า NT-STUDIO</h2>
+    <p>เลือกซื้อสินค้าและแพ็กเกจด้วยเครดิตในบัญชีของคุณ</p>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <div class="card-icon">💎</div>
+    <h3>Theme Pack Pro (Dark Purple)</h3>
+    <p>ชุดธีมเว็บไซต์สำเร็จรูป 5 สไตล์ ปรับแต่งสีและเมนูได้ง่าย</p>
+    <div class="card-meta"><span>พร้อมส่ง</span><span class="price">฿150</span></div>
+    <button class="btn btn-primary btn-sm" onclick="buyItem('Theme Pack Pro', 150)">สั่งซื้อทันที</button>
+  </div>
+  <div class="card">
+    <div class="card-icon">🚀</div>
+    <h3>System Script Bundle</h3>
+    <p>รวมสคริปต์ระบบหลังบ้าน ระบบสมาชิก และหน้าจัดการสินค้า</p>
+    <div class="card-meta"><span>พร้อมส่ง</span><span class="price">฿290</span></div>
+    <button class="btn btn-primary btn-sm" onclick="buyItem('System Script Bundle', 290)">สั่งซื้อทันที</button>
+  </div>
+  <div class="card">
+    <div class="card-icon">🎧</div>
+    <h3>EQ Preset Collection</h3>
+    <p>ชุดพรีเซ็ตปรับเสียงคุณภาพสูงสำหรับเพลง แชท และเกมมิ่ง 20 แบบ</p>
+    <div class="card-meta"><span>พร้อมส่ง</span><span class="price">฿99</span></div>
+    <button class="btn btn-primary btn-sm" onclick="buyItem('EQ Preset Collection', 99)">สั่งซื้อทันที</button>
+  </div>
+  <div class="card">
+    <div class="card-icon">👑</div>
+    <h3>VIP Member (30 วัน)</h3>
+    <p>สิทธิ์ดาวน์โหลดไฟล์พิเศษไม่จำกัด และอัปเดตเวอร์ชันใหม่ก่อนใคร</p>
+    <div class="card-meta"><span>พร้อมส่ง</span><span class="price">฿199</span></div>
+    <button class="btn btn-primary btn-sm" onclick="buyItem('VIP Member 30 วัน', 199)">สั่งซื้อทันที</button>
+  </div>
+</div>
+
+  </main>
+
+  <footer>
+    <p>© 2026 NT-STUDIO — ออกแบบเรียบง่าย สบายตา พร้อมใช้งานทุกอุปกรณ์</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+function buyItem(name, price) {
+  const user = NTStudio.getUser();
+  if (!user) {
+    NTStudio.toast('กรุณาเข้าสู่ระบบก่อนสั่งซื้อสินค้า');
+    setTimeout(() => location.href = 'login.html', 900);
+    return;
+  }
+  const bal = NTStudio.getBalance();
+  if (bal < price) {
+    NTStudio.toast('เครดิตไม่เพียงพอ กรุณาเติมเงินก่อนนะครับ');
+    return;
+  }
+  NTStudio.setBalance(bal - price);
+  NTStudio.addOrder({ name, price });
+  NTStudio.toast(`สั่งซื้อ "${name}" สำเร็จ! หักเครดิต ฿${price}`);
+}
+</script>
+</body>
+</html>
